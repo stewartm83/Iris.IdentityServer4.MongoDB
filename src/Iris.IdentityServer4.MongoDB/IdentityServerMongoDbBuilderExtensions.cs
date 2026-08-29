@@ -16,7 +16,7 @@ namespace Iris.IdentityServer4.MongoDB
             this IIdentityServerBuilder builder,
             Action<MongoDbStoreOptions> storeActionOptions)
         {
-            builder.Services.Configure(storeActionOptions);
+            builder.Services.Configure<MongoDbStoreOptions>(storeActionOptions);
             
             builder.Services.TryAddSingleton<MongoDbConfigurationContext>();
             builder.Services.TryAddSingleton<MongoDbPersistedGrantContext>();
